@@ -1,0 +1,15 @@
+id: unverified-identity
+headline: "Unverified {type} '{canonical}' — single source, low confidence; verify"
+severity: warning
+params:
+  max_conf: 0.6
+sql: |
+  SELECT e.canonical AS canonical,
+         e.type AS type,
+         group_concat(o.id) AS evidence_ids
+  FROM entities e
+  JOIN observations o ON o.entity_id = e.id
+  WHERE e.investigation_id = :investigation_id
+    AND e.type IN ('PROFILE', 'USERNAME', 'PERSON')
+  GROUP BY e.id
+  HAVING COUNT(DISTINCT o.source_id) = 1 AND MAX(o.confidence) < :max_conf

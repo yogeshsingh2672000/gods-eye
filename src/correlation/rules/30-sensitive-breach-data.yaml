@@ -1,0 +1,11 @@
+id: sensitive-breach-data
+headline: "Password-class data exposed in {n} breach(es)"
+severity: critical
+sql: |
+  SELECT COUNT(DISTINCT o.entity_id) AS n,
+         group_concat(o.id) AS evidence_ids
+  FROM observations o
+  WHERE o.investigation_id = :investigation_id
+    AND o.type = 'BREACH'
+    AND instr(COALESCE(o.raw, ''), '"Passwords"') > 0
+  HAVING COUNT(*) >= 1

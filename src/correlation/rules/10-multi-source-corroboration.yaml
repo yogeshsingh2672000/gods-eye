@@ -1,0 +1,15 @@
+id: multi-source-corroboration
+headline: "'{canonical}' corroborated by {sources} independent sources"
+severity: info
+params:
+  min_sources: 2
+sql: |
+  SELECT e.canonical AS canonical,
+         COUNT(DISTINCT o.source_id) AS sources,
+         group_concat(o.id) AS evidence_ids
+  FROM observations o
+  JOIN entities e ON e.id = o.entity_id
+  WHERE o.investigation_id = :investigation_id
+  GROUP BY o.entity_id
+  HAVING COUNT(DISTINCT o.source_id) >= :min_sources
+  ORDER BY sources DESC

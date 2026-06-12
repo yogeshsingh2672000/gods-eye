@@ -1,0 +1,13 @@
+id: breach-count
+headline: "Email exposed in {n} breaches (threshold {threshold})"
+severity: high
+params:
+  threshold: 3
+sql: |
+  SELECT COUNT(DISTINCT o.entity_id) AS n,
+         :threshold AS threshold,
+         group_concat(o.id) AS evidence_ids
+  FROM observations o
+  WHERE o.investigation_id = :investigation_id
+    AND o.type = 'BREACH'
+  HAVING COUNT(DISTINCT o.entity_id) >= :threshold

@@ -1,0 +1,41 @@
+{
+  "name": "gods-eye",
+  "version": "0.1.0",
+  "private": true,
+  "description": "God's Eye — automated, legal OSINT engine. Give it a selector, it fans out across public sources, correlates into an entity graph, reasons with an LLM, and streams the investigation live.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "investigate": "tsx src/cli.ts",
+    "image": "tsx src/image/cli.ts",
+    "serve": "tsx src/server/main.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "purge": "tsx src/compliance/purge.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node --import tsx --test test/**/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+    "better-sqlite3": "^12.2.0",
+    "exifr": "^7.1.3",
+    "fastify": "^5.2.0",
+    "libphonenumber-js": "^1.11.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.19.0"
+  }
+}
